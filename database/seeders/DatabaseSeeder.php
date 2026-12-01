@@ -1,27 +1,27 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use Heritage\Database\Console\Seeds\WithoutModelEvents;
 use Heritage\Database\Seeder;
-use Ugarit\Artifacts\Users\Models\User;
 
+/**
+ * Root database seeder for the Ugarit application.
+ */
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Seed the application's database via the modular AppSeeder orchestrator.
+     *
+     * @return void
      */
     public function run(): void
     {
-        // Invoke application modular domain seeder
+        // Invoke modular domain artifact seeders in dependency order
         $this->call(AppSeeder::class);
-
-        // Seed default development user
-        User::firstOrCreate(
-            ['email' => 'test@example.com'],
-            ['name' => 'Test User', 'password' => bcrypt('password')]
-        );
     }
 }

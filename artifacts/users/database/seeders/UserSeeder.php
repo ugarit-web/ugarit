@@ -5,32 +5,29 @@ declare(strict_types=1);
 namespace Ugarit\Artifacts\Users\Database\Seeders;
 
 use Heritage\Database\Seeder;
-use Ugarit\Artifacts\Identity\Models\Entity;
+use Heritage\Support\Facades\Hash;
 use Ugarit\Artifacts\Users\Models\User;
 
 /**
- * Database seeder for Users.
+ * Database seeder for baseline User records in the Users artifact.
  */
 class UserSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Run the database seeds to ensure a default development user exists.
+     *
+     * @return void
      */
     public function run(): void
     {
-        // Ensure admin user exists for entity_id 1
-        $adminEntity = Entity::find(1);
-
-        if ($adminEntity) {
-            $user = User::firstOrCreate([
-                'entity_id' => $adminEntity->id,
-            ], [
-                'username' => 'admin',
-            ]);
-
-            if (! $user->currentPassword) {
-                $user->setPassword('password');
-            }
-        }
+        // Seed default development user idempotently
+        User::firstOrCreate(
+            ['email' => 'test@example.com'],
+            [
+                'name' => 'Test User',
+                'email_verified_at' => now(),
+                'password' => Hash::make('password'),
+            ]
+        );
     }
 }

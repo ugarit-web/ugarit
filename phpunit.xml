@@ -14,7 +14,8 @@
     </testsuites>
     <source>
         <include>
-            <directory>app</directory>
+            <directory>apps</directory>
+            <directory>artifacts</directory>
         </include>
     </source>
     <php>

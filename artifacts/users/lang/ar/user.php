@@ -22,13 +22,23 @@ return [
     */
 
     'attributes' => [
-        'entity_id' => [
-            'label' => 'الكيان',
+        'name' => [
+            'label' => 'الاسم',
             'placeholder' => null,
         ],
 
-        'username' => [
-            'label' => 'اسم المستخدم',
+        'email' => [
+            'label' => 'البريد الإلكتروني',
+            'placeholder' => null,
+        ],
+
+        'password' => [
+            'label' => 'كلمة المرور',
+            'placeholder' => null,
+        ],
+
+        'email_verified_at' => [
+            'label' => 'تاريخ التحقق من البريد',
             'placeholder' => null,
         ],
 

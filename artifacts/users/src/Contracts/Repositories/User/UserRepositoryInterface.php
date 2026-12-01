@@ -8,20 +8,26 @@ use Heritage\Contracts\Repositories\ModelRepositoryInterface;
 use Ugarit\Artifacts\Users\Models\User;
 
 /**
- * Repository contract of User, injected into its capabilities and bound to
- * UserRepository by convention.
+ * Repository contract for User persistence, injected into capabilities and bound
+ * to UserRepository by convention.
  *
  * @extends ModelRepositoryInterface<User>
  */
 interface UserRepositoryInterface extends ModelRepositoryInterface
 {
     /**
-     * Determine if a user exists with the given username.
+     * Determine if a user exists with the given email address.
+     *
+     * @param  string  $email  The email address to check.
+     * @return bool
      */
-    public function existsByUsername(string $username): bool;
+    public function existsByEmail(string $email): bool;
 
     /**
-     * Find a user by username.
+     * Find a user by their email address.
+     *
+     * @param  string  $email  The email address to search for.
+     * @return User|null
      */
-    public function findByUsername(string $username): ?User;
+    public function findByEmail(string $email): ?User;
 }

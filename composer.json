@@ -38,8 +38,17 @@
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/",
             "Ugarit\\Artifacts\\Geography\\": "artifacts/geography/src/",
+            "Ugarit\\Artifacts\\Geography\\Database\\Factories\\": "artifacts/geography/database/factories/",
+            "Ugarit\\Artifacts\\Geography\\Database\\Seeders\\": "artifacts/geography/database/seeders/",
             "Ugarit\\Artifacts\\I18n\\": "artifacts/i18n/src/",
-            "Ugarit\\Artifacts\\Users\\": "artifacts/users/src/"
+            "Ugarit\\Artifacts\\I18n\\Database\\Factories\\": "artifacts/i18n/database/factories/",
+            "Ugarit\\Artifacts\\I18n\\Database\\Seeders\\": "artifacts/i18n/database/seeders/",
+            "Ugarit\\Artifacts\\L10n\\": "artifacts/l10n/src/",
+            "Ugarit\\Artifacts\\L10n\\Database\\Factories\\": "artifacts/l10n/database/factories/",
+            "Ugarit\\Artifacts\\L10n\\Database\\Seeders\\": "artifacts/l10n/database/seeders/",
+            "Ugarit\\Artifacts\\Users\\": "artifacts/users/src/",
+            "Ugarit\\Artifacts\\Users\\Database\\Factories\\": "artifacts/users/database/factories/",
+            "Ugarit\\Artifacts\\Users\\Database\\Seeders\\": "artifacts/users/database/seeders/"
         }
     },
     "autoload-dev": {

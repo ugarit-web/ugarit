@@ -54,6 +54,8 @@ return [
     'providers' => [
         // Ugarit\Artifacts\Geography\Providers\GeographyServiceProvider::class,
         // Ugarit\Artifacts\I18n\Providers\I18nServiceProvider::class,
+        // Ugarit\Artifacts\L10n\Providers\L10nServiceProvider::class,
+        // Ugarit\Artifacts\Users\Providers\UsersServiceProvider::class,
     ],
 
     /*
@@ -68,7 +70,9 @@ return [
 
     'artifacts' => [
         'i18n' => true,
+        'l10n' => true,
         'geography' => true,
+        'users' => true,
     ],
 
 ];

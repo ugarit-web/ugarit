@@ -22,13 +22,23 @@ return [
     */
 
     'attributes' => [
-        'entity_id' => [
-            'label' => 'Entity',
+        'name' => [
+            'label' => 'Name',
             'placeholder' => null,
         ],
 
-        'username' => [
-            'label' => 'Username',
+        'email' => [
+            'label' => 'Email',
+            'placeholder' => null,
+        ],
+
+        'password' => [
+            'label' => 'Password',
+            'placeholder' => null,
+        ],
+
+        'email_verified_at' => [
+            'label' => 'Email Verified At',
             'placeholder' => null,
         ],
 
