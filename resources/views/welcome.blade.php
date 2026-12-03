@@ -1,9 +1,19 @@
+@php
+    $frameworkVersion = class_exists(\Composer\InstalledVersions::class)
+        && \Composer\InstalledVersions::isInstalled('ugarit/framework')
+            ? ltrim((string) \Composer\InstalledVersions::getPrettyVersion('ugarit/framework'), 'v')
+            : \Heritage\Foundation\Application::VERSION;
+
+    if (str_starts_with($frameworkVersion, 'dev-') || $frameworkVersion === '') {
+        $frameworkVersion = \Heritage\Foundation\Application::VERSION;
+    }
+@endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ config('app.name', 'Ugarit') }} - The Independent Web Framework</title>
+    <title>أوغاريت — إطار عمل عربي مستقل لتطوير تطبيقات الويب</title>
 
     <style>
         :root {
@@ -18,7 +28,7 @@
             --color-border: #E5E7EB;
             --radius-md: 10px;
             --radius-lg: 16px;
-            --font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
 
@@ -36,7 +46,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            line-height: 1.6;
+            line-height: 1.7;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -51,13 +61,15 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
             margin-bottom: 2.5rem;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.875rem;
             text-decoration: none;
         }
 
@@ -71,7 +83,7 @@
             justify-content: center;
             color: var(--color-green);
             font-weight: 700;
-            font-size: 1.25rem;
+            font-size: 1.375rem;
             border: 1px solid rgba(20, 168, 0, 0.2);
         }
 
@@ -79,13 +91,13 @@
             font-size: 1.5rem;
             font-weight: 700;
             color: var(--color-ink);
-            letter-spacing: -0.02em;
         }
 
         .badge {
             display: inline-flex;
             align-items: center;
-            padding: 0.35rem 0.75rem;
+            gap: 0.45rem;
+            padding: 0.35rem 0.85rem;
             background-color: var(--color-green-wash);
             color: var(--color-green);
             border-radius: 9999px;
@@ -109,7 +121,7 @@
             font-size: 2.25rem;
             font-weight: 700;
             margin-bottom: 1rem;
-            line-height: 1.25;
+            line-height: 1.3;
         }
 
         .hero p {
@@ -131,7 +143,7 @@
             direction: ltr;
             font-size: 0.9375rem;
             user-select: all;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .terminal-prompt {
@@ -173,15 +185,15 @@
         }
 
         .card-icon {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             background: var(--color-green-wash);
             border-radius: var(--radius-md);
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--color-green);
-            font-weight: 700;
+            flex-shrink: 0;
         }
 
         .card-title {
@@ -192,14 +204,13 @@
 
         .card-desc {
             color: var(--color-muted);
-            font-size: 0.875rem;
-            line-height: 1.5;
+            font-size: 0.9rem;
+            line-height: 1.65;
         }
 
         footer {
             border-top: 1px solid var(--color-border);
             padding: 1.5rem 0;
-            text-align: center;
             color: var(--color-muted);
             font-size: 0.875rem;
             background: var(--color-white);
@@ -213,10 +224,39 @@
             gap: 1rem;
         }
 
-        .footer-badge {
-            color: var(--color-graphite);
+        .author-handle {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.15rem 0.55rem;
+            margin-inline-start: 0.35rem;
+            background-color: var(--color-green-wash);
+            color: var(--color-green);
+            border-radius: 6px;
             font-family: var(--font-mono);
             font-size: 0.8125rem;
+            font-weight: 600;
+            direction: ltr;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .author-handle:hover {
+            background-color: var(--color-green);
+            color: var(--color-white);
+        }
+
+        .footer-badge {
+            color: var(--color-graphite);
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .version-num {
+            font-family: var(--font-mono);
+            color: var(--color-green);
+            font-weight: 600;
+            direction: ltr;
+            display: inline-block;
         }
 
         @media (max-width: 640px) {
@@ -237,10 +277,14 @@
     <div class="container">
         <header>
             <a href="/" class="brand">
-                <div class="brand-icon">U</div>
-                <div class="brand-name">أوغاريت <span style="font-size: 0.875rem; font-weight: 400; color: var(--color-muted);">Ugarit</span></div>
+                <div class="brand-icon" aria-hidden="true">أ</div>
+                <div class="brand-name">أوغاريت</div>
             </a>
-            <span class="badge">النواة الرسمية • Core v1.01.00</span>
+            <span class="badge">
+                <span>النواة الرسمية</span>
+                <span aria-hidden="true">•</span>
+                <span>الإصدار <span class="version-num">{{ $frameworkVersion }}</span></span>
+            </span>
         </header>
 
         <main>
@@ -249,7 +293,7 @@
                 <p>
                     بيئة عمل عربية مستقلة وعالية الأداء مبنية للمطورين المحترفين، بنظام تصميم متزن ومعمارية معتمدة وموجهة بالكامل.
                 </p>
-                <div class="terminal-box">
+                <div class="terminal-box" title="أمر تشغيل بيئة التطوير المحلية">
                     <span class="terminal-prompt">$</span>
                     <span>php scribe dev</span>
                 </div>
@@ -259,11 +303,16 @@
                 <div class="card">
                     <div>
                         <div class="card-header">
-                            <div class="card-icon">⚡</div>
-                            <div class="card-title">سطر الأوامر Scribe</div>
+                            <div class="card-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="4 17 10 11 4 5"/>
+                                    <line x1="12" x2="20" y1="19" y2="19"/>
+                                </svg>
+                            </div>
+                            <div class="card-title">محرك سطر الأوامر</div>
                         </div>
                         <div class="card-desc">
-                            محرك سطر أوامر قوي ومتكامل لإدارة التطبيقات وتوليد المكونات وتشغيل خوادم التطوير.
+                            محرك أوامر قوي ومتكامل لإدارة التطبيقات وتوليد المكونات المعمارية وتشغيل خوادم التطوير.
                         </div>
                     </div>
                 </div>
@@ -271,11 +320,16 @@
                 <div class="card">
                     <div>
                         <div class="card-header">
-                            <div class="card-icon">🧪</div>
-                            <div class="card-title">اختبارات Pest</div>
+                            <div class="card-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+                            </div>
+                            <div class="card-title">منظومة الاختبارات</div>
                         </div>
                         <div class="card-desc">
-                            منظومة اختبارات مدمجة ومجهزة مسبقاً عبر حزمة <code>pest-plugin-ugarit</code> الرسمية.
+                            بيئة اختبارات مدمجة ومجهزة مسبقاً لضمان جودة الشيفرة البرمجية وسلامة السلوك المعماري.
                         </div>
                     </div>
                 </div>
@@ -283,11 +337,17 @@
                 <div class="card">
                     <div>
                         <div class="card-header">
-                            <div class="card-icon">🏛️</div>
-                            <div class="card-title">معمارية الأرتيفاكت ADA</div>
+                            <div class="card-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                                    <polyline points="2 17 12 22 22 17"/>
+                                    <polyline points="2 12 12 17 22 12"/>
+                                </svg>
+                            </div>
+                            <div class="card-title">معمارية الأرتيفاكت</div>
                         </div>
                         <div class="card-desc">
-                            فصل مجالات الأعمال وسلسلة التدفق المعماري بين القدرات، التدفقات، والمستودعات.
+                            فصل كامل لمجالات الأعمال وسلسلة التدفق المعماري بين القدرات، التدفقات، والمستودعات.
                         </div>
                     </div>
                 </div>
@@ -299,10 +359,14 @@
         <div class="container" style="padding-top: 0; padding-bottom: 0;">
             <div class="footer-content">
                 <div>
-                    رؤية وتطوير: <strong>معاذ أبو عودة (Muath R Abu Ouda)</strong> &copy; {{ date('Y') }}
+                    رؤية وتطوير: <strong>معاذ أبو عودة</strong>
+                    <a href="https://github.com/muathrabuouda" target="_blank" rel="noopener noreferrer" class="author-handle" title="معاذ أبو عودة على كافة المنصات">@muathrabuouda</a>
+                    <span style="margin-inline-start: 0.35rem;">على كافة المنصات &copy; {{ date('Y') }}</span>
                 </div>
                 <div class="footer-badge">
-                    PHP v{{ PHP_VERSION }} • Ugarit v{{ Heritage\Foundation\Application::VERSION ?? '1.04.01' }}
+                    أوغاريت <span class="version-num">{{ $frameworkVersion }}</span>
+                    <span aria-hidden="true" style="margin: 0 0.35rem;">•</span>
+                    بي إتش بي <span class="version-num">{{ PHP_VERSION }}</span>
                 </div>
             </div>
         </div>
