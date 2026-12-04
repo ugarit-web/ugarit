@@ -73,6 +73,7 @@ return new class extends Artifact
      */
     public array $requires = [
         'i18n.translations',
+        'l10n.locales',
     ];
 
     /**

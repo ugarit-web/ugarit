@@ -19,7 +19,7 @@
     ],
     "require": {
         "php": "^8.3",
-        "ugarit/framework": "^1.04.02",
+        "ugarit/framework": "^1.04.04",
         "ugarit/tinker": "^1.00.00"
     },
     "require-dev": {
@@ -35,8 +35,7 @@
     "autoload": {
         "psr-4": {
             "Apps\\Web\\": "apps/web/src/",
-            "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/",
+            "Ugarit\\Artifacts\\Cache\\": "artifacts/cache/src/",
             "Ugarit\\Artifacts\\Geography\\": "artifacts/geography/src/",
             "Ugarit\\Artifacts\\Geography\\Database\\Factories\\": "artifacts/geography/database/factories/",
             "Ugarit\\Artifacts\\Geography\\Database\\Seeders\\": "artifacts/geography/database/seeders/",
@@ -46,6 +45,7 @@
             "Ugarit\\Artifacts\\L10n\\": "artifacts/l10n/src/",
             "Ugarit\\Artifacts\\L10n\\Database\\Factories\\": "artifacts/l10n/database/factories/",
             "Ugarit\\Artifacts\\L10n\\Database\\Seeders\\": "artifacts/l10n/database/seeders/",
+            "Ugarit\\Artifacts\\Queues\\": "artifacts/queues/src/",
             "Ugarit\\Artifacts\\Users\\": "artifacts/users/src/",
             "Ugarit\\Artifacts\\Users\\Database\\Factories\\": "artifacts/users/database/factories/",
             "Ugarit\\Artifacts\\Users\\Database\\Seeders\\": "artifacts/users/database/seeders/"
@@ -85,7 +85,7 @@
         ],
         "post-create-project-cmd": [
             "@php scribe key:generate --ansi",
-            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
+            "@php -r \"is_dir('storage/database') || mkdir('storage/database', 0755, true); file_exists('storage/database/database.sqlite') || touch('storage/database/database.sqlite');\"",
             "@php scribe migrate --graceful --ansi"
         ],
         "pre-package-uninstall": [

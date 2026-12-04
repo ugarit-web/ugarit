@@ -73,6 +73,8 @@ return [
         'l10n' => true,
         'geography' => true,
         'users' => true,
+        'cache' => true,
+        'queues' => true,
     ],
 
 ];
