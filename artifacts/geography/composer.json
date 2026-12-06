@@ -12,7 +12,9 @@
     ],
     "require": {
         "php": "^8.3",
-        "ugarit/framework": "^1.00.00"
+        "ugarit/framework": "^1.04.04",
+        "ugarit-artifacts/i18n": "^2.00.06",
+        "ugarit-artifacts/l10n": "^1.00.00"
     },
     "autoload": {
         "psr-4": {
