@@ -77,4 +77,23 @@ return [
         'queues' => true,
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Monorepo & Organization Git Synchronization
+    |--------------------------------------------------------------------------
+    |
+    | Defines the non-secret GitHub organization mapping used by `php scribe git:*`
+    | and `php scribe artifact:*` commands to split, publish, and pull standalone
+    | artifact repositories while keeping the main project as a unified monorepo.
+    | Secret tokens are stored outside Git via `php scribe git:auth`.
+    |
+    */
+
+    'git' => [
+        'organization' => env('UGARIT_GIT_ORG', 'ugarit-web'),
+        'artifacts_organization' => env('UGARIT_GIT_ARTIFACTS_ORG', 'ugarit-artifacts'),
+        'repo_prefix' => env('UGARIT_GIT_REPO_PREFIX', ''),
+        'visibility' => env('UGARIT_GIT_VISIBILITY', 'public'),
+    ],
+
 ];
