@@ -44,7 +44,12 @@ class L10nServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->registerLanguageFileOverrides();
-        $this->syncDefaultLocale();
+
+        // Avoid opening a database connection and executing schema/join queries on every
+        // CLI command or test case boot; HTTP requests continue syncing the active locale.
+        if (! $this->app->runningInConsole()) {
+            $this->syncDefaultLocale();
+        }
 
         // Flush resolver cache on Locale or Language changes
         foreach ([Locale::class, Language::class] as $model) {
