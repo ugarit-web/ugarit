@@ -48,7 +48,7 @@
             "Ugarit\\Artifacts\\Queues\\": "artifacts/queues/src/",
             "Ugarit\\Artifacts\\Users\\": "artifacts/users/src/",
             "Ugarit\\Artifacts\\Users\\Database\\Factories\\": "artifacts/users/database/factories/",
-            "Ugarit\\Artifacts\\Users\\Database\\Seeders\\": "artifacts/users/database/seeders/",
+            "Ugarit\\Artifacts\\Users\\Database\\Seeders\\": "artifacts/users/database/seeders/"
         }
     },
     "autoload-dev": {
